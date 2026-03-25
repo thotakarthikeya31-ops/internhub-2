@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternHub - Internship Application Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Admin Login Form -->
+        <div class="form-wrapper admin-form">
+            <div class="form-content">
+                <div class="logo-section">
+                    <h1>Admin Portal</h1>
+                    <p>Site Owner Access</p>
+                </div>
+
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label for="adminUsername">Admin Username</label>
+                        <input type="text" id="adminUsername" placeholder="Enter admin username" required>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminPassword">Admin Password</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="adminPassword" placeholder="Enter admin password" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('adminPassword')">
+                                <span class="eye-icon">👁️</span>
+                            </button>
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminCode">Access Code</label>
+                        <input type="password" id="adminCode" placeholder="Enter access code" required>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-danger btn-block">Admin Login</button>
+                </form>
+
+                <!-- Admin Account Creation Block -->
+                <div class="admin-account-creation" id="adminAccountCreation" style="display: none;">
+                    <h3>🚀 Quick Account Creation</h3>
+                    <p>Create user accounts directly from admin login</p>
+
+                    <form id="adminQuickAccountForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="quickFirstName">First Name *</label>
+                                <input type="text" id="quickFirstName" placeholder="Enter first name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="quickLastName">Last Name *</label>
+                                <input type="text" id="quickLastName" placeholder="Enter last name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quickEmail">Email Address *</label>
+                            <input type="email" id="quickEmail" placeholder="Enter email address" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="quickRole">Role</label>
+                                <select id="quickRole">
+                                    <option value="student">Student</option>
+                                    <option value="intern">Intern</option>
+                                    <option value="applicant">Applicant</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="quickStatus">Status</label>
+                                <select id="quickStatus">
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                    <option value="pending">Pending</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                        <button type="button" class="btn btn-secondary btn-block" onclick="toggleAdminAccountCreation()">Cancel</button>
+                    </form>
+                </div>
+
+                <div class="form-footer">
+                    <p>Back to <a href="#" class="toggle-auth-link" onclick="switchToUserLogin(event)">User Login</a></p>
+                    <p><a href="#" class="toggle-auth-link" onclick="toggleAdminAccountCreation(event)">Create Account</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Login Form -->
+        <div class="form-wrapper login-form active">
+            <div class="form-content">
+                <div class="logo-section">
+                    <h1>InternHub</h1>
+                    <p>Your Gateway to Career Excellence</p>
+                </div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">
+                                <span class="eye-icon">👁️</span>
+                            </button>
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <label for="rememberMe">Remember me</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                </form>
+
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="#" class="toggle-auth-link" onclick="switchForm(event)">Sign Up</a></p>
+                    <p>Site Owner? <a href="#" class="toggle-auth-link" onclick="switchToAdminLogin(event)">Admin Login</a></p>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signup Form -->
+        <div class="form-wrapper signup-form">
+            <div class="form-content">
+                <div class="logo-section">
+                    <h1>Join InternHub</h1>
+                    <p>Start Your Internship Journey Today</p>
+                </div>
+
+                <form id="signupForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" placeholder="First Name" required>
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" placeholder="Last Name" required>
+                            <span class="error-message"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="signupPassword" placeholder="Create a strong password" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('signupPassword')">
+                                <span class="eye-icon">👁️</span>
+                            </button>
+                        </div>
+                        <div class="password-strength" id="passwordStrength">
+                            <div class="strength-bar">
+                                <div class="strength-fill" id="strengthFill"></div>
+                            </div>
+                            <span class="strength-text" id="strengthText">Password strength</span>
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword')">
+                                <span class="eye-icon">👁️</span>
+                            </button>
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="password-requirements">
+                        <h4>Password Requirements:</h4>
+                        <ul>
+                            <li id="req-length">✓ At least 8 characters</li>
+                            <li id="req-uppercase">✓ One uppercase letter</li>
+                            <li id="req-lowercase">✓ One lowercase letter</li>
+                            <li id="req-number">✓ One number</li>
+                            <li id="req-special">✓ One special character</li>
+                        </ul>
+                    </div>
+
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <label for="agreeTerms">I agree to the Terms and Conditions</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                </form>
+
+                <div class="form-footer">
+                    <p>Already have an account? <a href="#" class="toggle-auth-link" onclick="switchForm(event)">Sign In</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
